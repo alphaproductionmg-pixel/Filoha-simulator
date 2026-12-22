@@ -1,6 +1,6 @@
 # FILOHA Simulator
 
-Jeu de gestion nationale de Madagascar pour Android, développé avec Godot 4 et GDScript. Univers 3D isométrique stylisé original, généré par code. Priorité : 90 % gameplay, 10 % contexte historique facultatif. Fonctionnement hors ligne prévu.
+Jeu de gestion nationale des pays du monde pour Android, développé avec Godot 4 et GDScript. Univers 3D isométrique stylisé original, généré par code. Madagascar n'est pas le seul pays prévu. Le développement se fait d'abord en français ; les autres langues seront ajoutées après les étapes finales. Priorité : 90 % gameplay, 10 % contexte historique facultatif. Fonctionnement hors ligne prévu. La sélection et les données des pays restent à développer et à valider.
 
 ## État actuel — 0.1.0 (prototype déclaré)
 
