@@ -122,3 +122,13 @@ Le prototype 0.1.0 contient une petite scène, un revenu passif, quatre fermes m
 - Préparer la localisation dès le développement : clés stables, textes séparés du code, mise en page adaptable et sauvegardes indépendantes de la langue.
 - Impact : architecture, données pays, interface, histoire facultative, tests et feuille de route. Aucun pays ni traduction supplémentaire n'est déclaré implémenté par cette décision.
 - Décision utilisateur du 22/12/2026 ; référence documentaire 1.0.1.
+
+
+## 19. Spécifications détaillées du gameplay
+Les systèmes décrits dans GAMEPLAY.md constituent la spécification fonctionnelle détaillée : boucle principale, ressources, bâtiments, chaînes de production, population, gouvernement, événements, commerce, progression, interface et données internationales. ECONOMIE_ET_EQUILIBRAGE.md fixe les règles de cohérence économique, les flux, les limites de production et les tests attendus. Ces documents complètent le présent cahier des charges sans prétendre que les systèmes sont déjà codés.
+
+Les exemples chiffrés présentés dans les échanges sont illustratifs. Aucun coût, rendement, taux, prix ou rythme n'est définitif avant simulation, tests et validation. Les ressources sont réparties entre trésorerie, stocks physiques, capacité de main-d'œuvre et indicateurs nationaux ; ces catégories ne doivent pas être confondues.
+
+Le gameplay doit être visuel et actif : carte isométrique dominante, bâtiments inspectables et améliorables, chaînes de production réelles, événements avec choix et conséquences, commerce, objectifs et progression. Le joueur doit pouvoir comprendre pourquoi un indicateur ou un stock évolue. La direction artistique générale est acceptée comme orientation ; la maquette complète reste à présenter et valider.
+
+La mission M01 d'audit du socle 0.1.0 reste prioritaire. La préparation documentaire ne constitue ni une validation du prototype ni une autorisation de déclarer M02 commencé.
