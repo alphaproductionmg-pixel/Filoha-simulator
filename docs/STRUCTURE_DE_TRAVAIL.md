@@ -55,3 +55,6 @@ Fonctionnalités conformes au CDC, erreurs gérées, tests pertinents réussis o
 
 ## 7. Première mission
 Auditer le socle 0.1 existant, vérifier la scène, la boucle, les fermes et la sauvegarde ; identifier les écarts au CDC ; corriger dans le périmètre du socle et tester dans Godot si disponible. Ne pas commencer la carte interactive 0.2 avant validation du socle. Le prototype existant n'est pas considéré comme validé par sa seule présence.
+
+## Complément CDC 1.0.1 — portée internationale
+Prévoir dès les premiers modules des données pays indépendantes des règles communes et des textes localisables. Le jeu vise les pays du monde, pas seulement Madagascar. Valider d'abord le jeu en français ; ajouter les autres langues après les étapes finales, avant diffusion multilingue. La liste des pays et langues et leur ordre restent à définir. Tester ensuite traductions, mise en page et compatibilité des sauvegardes.
