@@ -18,3 +18,11 @@ Référence : CDC 1.0.0. État déclaré d'après README et CDC, à vérifier pa
 | Tests et livraison | 13–15 | À réaliser | Non validé |
 
 Compléter chaque exigence et sous-exigence avec fichier/symbole, commit, test et résultat lors de l'audit. Cette matrice initiale n'est pas une preuve de conformité exhaustive.
+
+## Extension mondiale et multilingue — CDC 1.0.1
+| Exigence | État |
+|---|---|
+| Pays du monde, non limité à Madagascar | À concevoir et valider |
+| Données et sélection des pays | À spécifier et développer |
+| Français initial, autres langues après étapes finales | À préparer et tester |
+| Clés de traduction et données indépendantes de la langue | À auditer et développer |
