@@ -19,3 +19,6 @@ Source : README et cahier des charges ; état déclaré, non audité.
 | Livraison | 1.0 | Non validée |
 
 Mission courante : audit et correction du socle 0.1.0. Aucun passage automatique à 0.2. Aucun module validé par l'utilisateur à ce stade. Voir STRUCTURE_DE_TRAVAIL.md.
+
+## Périmètre international (CDC 1.0.1)
+Le jeu vise les pays du monde, pas seulement Madagascar. Français initial ; autres langues après les étapes finales. Préparation de la localisation et des données pays à intégrer aux audits ; aucune couverture mondiale ni traduction supplémentaire validée.
