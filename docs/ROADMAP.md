@@ -12,3 +12,6 @@ Référence : cahier des charges §14 et structure de travail. Versions indicati
 - 1.0 : critères d'acceptation et export Android vérifié.
 
 Tests, sauvegardes et interface fonctionnelle dès le début. Validation explicite de chaque module avant le suivant. Voir ETAT_PROJET.md pour l'avancement réel.
+
+## Extension internationale (CDC 1.0.1)
+Le périmètre couvre les pays du monde, pas uniquement Madagascar. Préparer les données pays et les clés de traduction dès les premiers modules. Développer et valider d'abord en français ; ajouter les autres langues après les étapes finales du jeu, avant diffusion multilingue. Liste des pays et langues et ordre de déploiement à définir. Aucun ajout n'est considéré livré.
