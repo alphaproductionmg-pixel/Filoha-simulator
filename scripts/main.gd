@@ -10,6 +10,8 @@ var world: Node3D
 func _ready() -> void:
     load_game()
     build_world()
+    for i in range(farms):
+        draw_farm(i)
     build_ui()
     refresh()
 
@@ -98,11 +100,7 @@ func build_farm() -> void:
     if treasury < 100 or farms >= 4:
         return
     treasury -= 100
-    var x := 1.5 + float(farms % 2) * 2.0
-    var z := 1.5 + float(farms / 2) * 2.0
-    box_at(Vector3(x,0.15,z), Vector3(1.6,0.3,1.6), Color("#a57b44"))
-    for j in range(3):
-        box_at(Vector3(x-0.5+j*0.5,0.4,z), Vector3(0.18,0.3,1.3), Color("#8ac454"))
+    draw_farm(farms)
     farms += 1
     refresh()
     save_game()
@@ -124,3 +122,10 @@ func load_game() -> void:
         treasury = float(cfg.get_value("nation","treasury",1000))
         population = int(cfg.get_value("nation","population",100))
         farms = clampi(int(cfg.get_value("nation","farms",0)),0,4)
+
+func draw_farm(index: int) -> void:
+    var x := 1.5 + float(index % 2) * 2.0
+    var z := 1.5 + float(index / 2) * 2.0
+    box_at(Vector3(x,0.15,z), Vector3(1.6,0.3,1.6), Color("#a57b44"))
+    for j in range(3):
+        box_at(Vector3(x-0.5+j*0.5,0.4,z), Vector3(0.18,0.3,1.3), Color("#8ac454"))
