@@ -1,13 +1,13 @@
 # FILOHA SIMULATOR — Cahier des charges
-Version documentaire : 1.0.0 | Statut : proposition de référence à valider | Plateforme : Android
+Version documentaire : 1.0.1 | Statut : proposition de référence à valider | Plateforme : Android
 
 ## 1. Vision et périmètre
-Créer un jeu original de gestion nationale, accessible sur téléphone, en français, jouable hors connexion. Le joueur dirige Madagascar dans une simulation fictive inspirée du réel. Priorité indicative : 90 % gameplay, 10 % contexte historique facultatif. Ce n'est ni une reproduction d'un jeu existant ni un outil de prévision politique réelle.
+Créer un jeu original de gestion nationale, accessible sur téléphone, d'abord en français, jouable hors connexion. Le joueur dirige un pays du monde, et non uniquement Madagascar dans une simulation fictive inspirée du réel. Priorité indicative : 90 % gameplay, 10 % contexte historique facultatif. Ce n'est ni une reproduction d'un jeu existant ni un outil de prévision politique réelle.
 - Moteur : Godot 4, GDScript, rendu Compatibility pour appareils modestes.
 - Graphismes : 3D isométrique stylisée, modèles et matériaux originaux générés par code ; lisibilité sur petit écran.
 - Orientation : portrait par défaut (à confirmer). Commandes tactiles, pas de dépendance à un clavier.
 - Dépôt autonome : ne pas modifier Filoha original. Aucun compte ni serveur requis pour jouer.
-- Monétisation, publication, licence, langues supplémentaires et exigences Android minimales : à décider avant diffusion.
+- Monétisation, publication, licence et exigences Android minimales : à décider avant diffusion. Le jeu est conçu pour les pays du monde ; la liste des pays et leur ordre d'intégration restent à définir. Développement et validation d'abord en français ; ajout des autres langues après les étapes finales du jeu, avant diffusion multilingue. Prévoir dès maintenant des textes externalisés et des identifiants de traduction stables.
 
 ## 2. Boucle de jeu
 Observer les indicateurs → choisir une priorité → construire ou appliquer une politique → attendre la production et gérer les événements → réinvestir → débloquer de nouvelles possibilités. Le joueur doit pouvoir comprendre les causes d'un changement et annuler une décision quand c'est possible.
@@ -43,9 +43,9 @@ Population, capacité d'accueil, emplois, satisfaction, santé, éducation et be
 - Aucun contenu partisan réel requis ; institutions et personnages fictifs par défaut.
 
 ## 7. Diplomatie et événements
-- Nations partenaires fictives, relations, accords commerciaux et aide ; décisions avec conséquences chiffrées.
+- Nations partenaires, relations, accords commerciaux et aide ; décisions avec conséquences chiffrées.
 - Événements économiques, sociaux et naturels ; conditions de déclenchement, choix, effets et historique.
-- Contexte historique de Madagascar facultatif, séparé des règles de jeu, avec dates et sources vérifiées. Distinguer faits et fiction ; possibilité de désactiver.
+- Contexte historique du pays sélectionné facultatif, séparé des règles de jeu, avec dates et sources vérifiées. Distinguer faits et fiction ; possibilité de désactiver.
 - Pas de combat ni de système militaire dans le périmètre initial ; toute extension nécessite validation.
 
 ## 8. Progression et temps
@@ -59,7 +59,7 @@ Population, capacité d'accueil, emplois, satisfaction, santé, éducation et be
 - Icônes originales cohérentes ; personnages stylisés éventuels à définir après validation artistique.
 - Écran principal : carte dominante, barre de ressources, accès construction, budget, gouvernement et événements.
 - Panneaux compacts, texte français lisible, grandes zones tactiles, contraste suffisant, retour visuel et sonore facultatif.
-- Paramètres : son, musique, vibrations, qualité graphique, langue et réinitialisation avec confirmation.
+- Paramètres : son, musique, vibrations, qualité graphique, langue (français initialement, autres langues après les étapes finales) et réinitialisation avec confirmation.
 - Maquettes à valider avant refonte visuelle ; aucun faux bouton ou fonctionnalité factice dans une version livrée.
 
 ## 10. Sauvegarde et données
@@ -109,8 +109,16 @@ Les numéros sont indicatifs ; aucun jalon suivant ne vaut validation du précé
 - Tests documentés et export Android vérifié sur appareil réel avant déclaration de livraison.
 
 ## 16. Décisions ouvertes et contrôle des changements
-À valider : taille et géographie de la carte, époque de départ, unités monétaires, chiffres d'équilibrage, style graphique final, orientation, durée des sessions, politique de gains hors ligne, langues, licence et distribution.
+À valider : taille et géographie de la carte, époque de départ, unités monétaires, chiffres d'équilibrage, style graphique final, orientation, durée des sessions, politique de gains hors ligne, liste et ordre des langues et des pays, licence et distribution.
 Toute modification de périmètre doit être inscrite ici avec date, motif, impact et version. Ne pas supprimer une exigence sans décision explicite. Les détails non tranchés ne doivent pas être présentés comme déjà approuvés.
 
 ## 17. État actuel
 Le prototype 0.1.0 contient une petite scène, un revenu passif, quatre fermes maximum et une sauvegarde locale. Il ne constitue pas encore la simulation complète. Aucun test Godot ni export Android n'a été exécuté à ce stade. Le présent document est une base de travail, pas une preuve d'implémentation.
+
+## 18. Extension internationale — décision 1.0.1
+- Périmètre mondial : Madagascar est un pays possible, pas le seul cadre du jeu. Le choix du pays doit être prévu dans les données et l'architecture.
+- Le choix du pays, ses paramètres et ses contenus doivent être distingués des règles communes ; les pays effectivement disponibles et leur calendrier restent à définir.
+- Le français est la langue de développement et de validation initiale. Les traductions supplémentaires seront ajoutées après les étapes finales du jeu ; langues et ordre à décider.
+- Préparer la localisation dès le développement : clés stables, textes séparés du code, mise en page adaptable et sauvegardes indépendantes de la langue.
+- Impact : architecture, données pays, interface, histoire facultative, tests et feuille de route. Aucun pays ni traduction supplémentaire n'est déclaré implémenté par cette décision.
+- Décision utilisateur du 22/12/2026 ; référence documentaire 1.0.1.
