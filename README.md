@@ -1,6 +1,6 @@
 # FILOHA Simulator
 
-Jeu de gestion nationale des pays du monde pour Android, développé avec Godot 4 et GDScript. Univers 3D isométrique stylisé original, généré par code. Madagascar n'est pas le seul pays prévu. Le développement se fait d'abord en français ; les autres langues seront ajoutées après les étapes finales. Priorité : 90 % gameplay, 10 % contexte historique facultatif. Fonctionnement hors ligne prévu. La sélection et les données des pays restent à développer et à valider.
+Jeu de gestion nationale des pays du monde pour Android, développé avec Godot 4 et GDScript. Univers 3D isométrique stylisé original, généré par code. Madagascar n'est pas le seul pays prévu. Le développement se fait d'abord en français ; les autres langues seront ajoutées après les étapes finales. Priorité : gameplay vivant et interactif, contexte historique facultatif. Fonctionnement hors ligne prévu. La sélection et les données des pays restent à développer et à valider.
 
 ## État actuel — 0.1.0 (prototype déclaré)
 
@@ -8,11 +8,13 @@ Jeu de gestion nationale des pays du monde pour Android, développé avec Godot 
 
 Fonctionnalités déclarées : scène 3D et caméra orthographique, trésor et population initiale, revenu passif, construction de quatre fermes maximum, sauvegarde locale et restauration, interface verticale en français.
 
-Ces éléments restent à auditer et à tester. Aucun test Godot ni export Android n'est attesté à ce stade. Le jeu complet n'est pas encore disponible. Gouvernement, diplomatie et histoire ne sont pas encore implémentés selon l'état déclaré.
+Ces éléments restent à auditer et à tester. Aucun test Godot ni export Android n'est attesté à ce stade. Le jeu complet n'est pas encore disponible. Les systèmes décrits dans les spécifications de gameplay sont des objectifs de conception, pas des fonctionnalités déjà livrées.
 
 ## Documentation de référence
 
 - [Cahier des charges](docs/CAHIER_DES_CHARGES.md) — périmètre et exigences.
+- [Gameplay](docs/GAMEPLAY.md) — boucle de jeu, bâtiments, ressources, population, gouvernement, événements, commerce et progression.
+- [Économie et équilibrage](docs/ECONOMIE_ET_EQUILIBRAGE.md) — flux, production, consommation, budget et tests économiques.
 - [Structure de travail](docs/STRUCTURE_DE_TRAVAIL.md) — ordre des modules et règles de validation.
 - [État du projet](docs/ETAT_PROJET.md) — avancement déclaré.
 - [Feuille de route](docs/ROADMAP.md) — jalons indicatifs.
@@ -43,4 +45,4 @@ Le projet cible Godot 4, GDScript et le rendu Compatibility. La simulation, le r
 
 0.1 : socle ; 0.2 : carte et construction ; 0.3 : économie et population ; 0.4 : services et gouvernement ; 0.5 : diplomatie et événements ; 0.6 : progression et paramètres ; 0.7 : finition graphique ; 0.9 : optimisation Android ; 1.0 : validation et livraison.
 
-Les décisions ouvertes (dont licence, publication et monétisation) restent à valider ; voir le journal des décisions. Aucun jalon futur n'est considéré livré par sa seule présence dans cette liste.
+Les numéros sont indicatifs. Aucun jalon futur n'est considéré livré par sa seule présence dans cette liste. Les décisions ouvertes (dont licence, publication et monétisation) restent à valider ; voir le journal des décisions.
