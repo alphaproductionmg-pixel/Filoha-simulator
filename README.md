@@ -1,23 +1,46 @@
-# Filoha Simulator
+# FILOHA Simulator
 
-Jeu de gestion nationale pour Android, développé avec Godot 4 (rendu Compatibility). Univers 3D isométrique stylisé, généré par code. Priorité : 90 % gameplay, 10 % contexte historique.
+Jeu de gestion nationale de Madagascar pour Android, développé avec Godot 4 et GDScript. Univers 3D isométrique stylisé original, généré par code. Priorité : 90 % gameplay, 10 % contexte historique facultatif. Fonctionnement hors ligne prévu.
 
-## Prototype 0.1.0
-- Petite scène 3D et caméra orthographique.
-- Trésor, population initiale et revenu passif.
-- Construction de quatre fermes au maximum, avec coût et revenu.
-- Sauvegarde locale et restauration des fermes.
-- Interface verticale en français.
+## État actuel — 0.1.0 (prototype déclaré)
 
-## Lancer
-Ouvrir project.godot dans Godot 4.3 ou ultérieur, puis lancer la scène principale (F6/F5). Pour Android, installer les modèles d’export Godot et configurer le SDK Android dans l’éditeur.
+**Mission active : M01 — audit et correction du socle. Non validée.**
 
-## Feuille de route
-1. Valider le prototype sur ordinateur et Android.
-2. Développer la direction artistique 3D et une carte de construction interactive.
-3. Ajouter ressources, production, population et économie nationale.
-4. Développer gouvernement, ministres et lois.
-5. Ajouter diplomatie, événements et contexte historique facultatif.
-6. Ajouter progression, gains hors ligne, sauvegardes robustes et localisation FR/EN.
+Fonctionnalités déclarées : scène 3D et caméra orthographique, trésor et population initiale, revenu passif, construction de quatre fermes maximum, sauvegarde locale et restauration, interface verticale en français.
 
-Le prototype n'est pas encore un jeu complet. Les systèmes de gouvernement, de diplomatie et d'histoire ne sont pas encore implémentés. Aucun export Android ni test dans Godot n'a été exécuté à ce stade.
+Ces éléments restent à auditer et à tester. Aucun test Godot ni export Android n'est attesté à ce stade. Le jeu complet n'est pas encore disponible. Gouvernement, diplomatie et histoire ne sont pas encore implémentés selon l'état déclaré.
+
+## Documentation de référence
+
+- [Cahier des charges](docs/CAHIER_DES_CHARGES.md) — périmètre et exigences.
+- [Structure de travail](docs/STRUCTURE_DE_TRAVAIL.md) — ordre des modules et règles de validation.
+- [État du projet](docs/ETAT_PROJET.md) — avancement déclaré.
+- [Feuille de route](docs/ROADMAP.md) — jalons indicatifs.
+- [Tâches](docs/TASKS.md) — mission active et suivi.
+- [Matrice de conformité](docs/MATRICE_CONFORMITE.md) — exigences et validation.
+- [Rapport de tests](docs/TEST_REPORT.md) — résultats et limites.
+- [Registre des défauts](docs/BUG_TRACKER.md) — anomalies et points à vérifier.
+- [Journal des décisions](docs/DECISIONS.md) — décisions et questions ouvertes.
+- [Changelog](CHANGELOG.md) — historique des versions.
+
+## Lancer le prototype
+
+Ouvrir `project.godot` dans Godot 4.3 ou ultérieur, puis lancer le projet (F5). Pour Android, installer les modèles d'export Godot et configurer le SDK Android dans l'éditeur. L'export et le fonctionnement sur appareil restent à vérifier.
+
+## Organisation et principes
+
+Le projet cible Godot 4, GDScript et le rendu Compatibility. La simulation, le rendu, l'interface, les données et la sauvegarde doivent rester séparés ; l'architecture existante doit encore être auditée.
+
+- Développer et valider un module complet à la fois.
+- Aucun bouton factice ni fonctionnalité annoncée terminée sans preuve.
+- Présenter les aperçus visuels avant une refonte.
+- Documenter les tests réellement exécutés, les défauts et les limites.
+- Mettre à jour version, changelog et suivi à chaque mission.
+- Attendre la validation explicite de M01 avant de commencer M02 (carte et construction).
+- Préserver le dépôt Filoha original : travailler dans ce dépôt autonome uniquement.
+
+## Feuille de route indicative
+
+0.1 : socle ; 0.2 : carte et construction ; 0.3 : économie et population ; 0.4 : services et gouvernement ; 0.5 : diplomatie et événements ; 0.6 : progression et paramètres ; 0.7 : finition graphique ; 0.9 : optimisation Android ; 1.0 : validation et livraison.
+
+Les décisions ouvertes (dont licence, publication et monétisation) restent à valider ; voir le journal des décisions. Aucun jalon futur n'est considéré livré par sa seule présence dans cette liste.
