@@ -21,7 +21,12 @@ func check(condition: bool, label: String) -> void:
 
 func _initialize() -> void:
 	print("::notice::M01 self-test démarré")
+	# _initialize() est appelé avant la création de root : différer les tests
+	# jusqu'à ce que l'arbre de scène soit vivant (add_child déclenche alors _ready).
+	call_deferred("_run_tests")
 
+
+func _run_tests() -> void:
 	# Partir d'une sauvegarde propre pour un résultat déterministe.
 	var save_path := ProjectSettings.globalize_path("user://save.cfg")
 	if FileAccess.file_exists(save_path):
