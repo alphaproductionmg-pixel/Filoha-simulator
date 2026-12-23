@@ -9,6 +9,9 @@ var world: Node3D
 var build_button: Button
 var status_label: Label
 var paused: bool = false
+var autosave_elapsed: float = 0.0
+const SAVE_PATH := "user://save.cfg"
+const SAVE_VERSION := 1
 
 func _ready() -> void:
     load_game()
@@ -27,6 +30,10 @@ func _process(delta: float) -> void:
         elapsed -= seconds
         treasury += seconds * (2 + farms * 3)
         refresh()
+        autosave_elapsed += seconds
+        if autosave_elapsed >= 10.0:
+            autosave_elapsed = 0.0
+            save_game()
 
 func box_at(pos: Vector3, size: Vector3, color: Color) -> void:
     var mesh := MeshInstance3D.new()
@@ -132,19 +139,35 @@ func refresh() -> void:
 
 func save_game() -> void:
     var cfg := ConfigFile.new()
+    cfg.set_value("meta","version",SAVE_VERSION)
     cfg.set_value("nation","treasury",treasury)
     cfg.set_value("nation","population",population)
     cfg.set_value("nation","farms",farms)
-    var result := cfg.save("user://save.cfg")
+    var result := cfg.save(SAVE_PATH)
     if status_label:
         status_label.text = "Sauvegarde réussie" if result == OK else "Erreur de sauvegarde : %d" % result
 
 func load_game() -> void:
+    if not FileAccess.file_exists(SAVE_PATH):
+        return
     var cfg := ConfigFile.new()
-    if cfg.load("user://save.cfg") == OK:
-        treasury = float(cfg.get_value("nation","treasury",1000))
-        population = int(cfg.get_value("nation","population",100))
-        farms = clampi(int(cfg.get_value("nation","farms",0)),0,4)
+    var result := cfg.load(SAVE_PATH)
+    if result != OK:
+        push_warning("Sauvegarde illisible : %d" % result)
+        return
+    var version := int(cfg.get_value("meta","version",1))
+    if version != SAVE_VERSION:
+        push_warning("Version de sauvegarde incompatible")
+        return
+    var money := float(cfg.get_value("nation","treasury",1000))
+    var people := int(cfg.get_value("nation","population",100))
+    var count := int(cfg.get_value("nation","farms",0))
+    if not is_finite(money) or money < 0 or people < 0 or count < 0 or count > 4:
+        push_warning("Sauvegarde invalide")
+        return
+    treasury = money
+    population = people
+    farms = count
 
 func draw_farm(index: int) -> void:
     var x := 1.5 + float(index % 2) * 2.0
