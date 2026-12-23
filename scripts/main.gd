@@ -97,13 +97,23 @@ func build_ui() -> void:
     layer.add_child(save)
 
 func build_farm() -> void:
-    if treasury < 100 or farms >= 4:
+    if farms >= MAX_FARMS:
+        show_feedback("Maximum de fermes atteint (%d/%d)." % [farms, MAX_FARMS])
         return
-    treasury -= 100
+    if treasury < FARM_COST:
+        show_feedback("Trésor insuffisant : il faut %d, vous avez %d." % [int(FARM_COST), int(treasury)])
+        return
+    treasury -= FARM_COST
     draw_farm(farms)
     farms += 1
+    show_feedback("Ferme construite ! Fermes : %d/%d." % [farms, MAX_FARMS])
     refresh()
     save_game()
+
+
+func show_feedback(message: String) -> void:
+    if feedback:
+        feedback.text = message
 
 func refresh() -> void:
     if hud:

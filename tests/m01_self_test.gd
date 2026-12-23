@@ -88,6 +88,32 @@ func _run_tests() -> void:
 	check(game2.population == 77, "Population restaurée après sauvegarde")
 	check(game2.farms == 2, "Fermes restaurées après sauvegarde")
 	game2.free()
+
+	# Sauvegarde versionnée.
+	var saved := ConfigFile.new()
+	check(saved.load("user://save.cfg") == OK, "Fichier de sauvegarde lisible")
+	check(int(saved.get_value("meta", "version", -1)) == 1, "Sauvegarde versionnée (meta/version = 1)")
+
+	# Autosave à la fermeture du jeu.
+	game.treasury = 555.0
+	game._notification(NOTIFICATION_WILL_QUIT)
+	var game_quit: Node3D = packed.instantiate()
+	root.add_child(game_quit)
+	check(is_equal_approx(game_quit.treasury, 555.0), "Autosave à la sortie (fermeture)")
+	game_quit.free()
+
+	# Sauvegarde corrompue : les valeurs sont bornées au chargement.
+	var bad := ConfigFile.new()
+	bad.set_value("nation", "treasury", -50.0)
+	bad.set_value("nation", "population", -10)
+	bad.set_value("nation", "farms", 99)
+	bad.save("user://save.cfg")
+	var game_bad: Node3D = packed.instantiate()
+	root.add_child(game_bad)
+	check(is_equal_approx(game_bad.treasury, 0.0), "Chargement : trésor négatif borné à 0")
+	check(game_bad.population == 0, "Chargement : population négative bornée à 0")
+	check(game_bad.farms == 4, "Chargement : fermes > 4 bornées à 4")
+	game_bad.free()
 	game.free()
 
 	if failures.is_empty():
