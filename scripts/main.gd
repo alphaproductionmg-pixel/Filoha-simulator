@@ -14,6 +14,8 @@ var world: Node3D
 
 func _ready() -> void:
     load_game()
+    # Autosave à la fermeture de la fenêtre / au bouton retour Android.
+    get_tree().root.close_requested.connect(save_game)
     build_world()
     for i in range(farms):
         draw_farm(i)
@@ -147,9 +149,6 @@ func load_game() -> void:
         population = maxi(int(cfg.get_value("nation","population",100)), 0)
         farms = clampi(int(cfg.get_value("nation","farms",0)), 0, MAX_FARMS)
 
-func _notification(what: int) -> void:
-    if what == Node.NOTIFICATION_WILL_QUIT:
-        save_game()
 
 func draw_farm(index: int) -> void:
     var x := 1.5 + float(index % 2) * 2.0
