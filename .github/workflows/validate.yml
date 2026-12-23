@@ -1,0 +1,40 @@
+name: Validate (Godot 4.3 headless)
+
+# Validation du socle sur les runners GitHub : aucun Godot à installer localement.
+# Télécharge Godot 4.3 (version minimale du projet), importe la scène,
+# lance les auto-tests M01 et fait un run de fumée de la scène principale.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Télécharger Godot 4.3
+        run: |
+          curl -L -o godot.zip \
+            https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          chmod +x Godot_v4.3-stable_linux.x86_64
+          sudo ln -s "$PWD/Godot_v4.3-stable_linux.x86_64" /usr/local/bin/godot
+          godot --version
+
+      - name: Importer le projet
+        run: godot --headless --import --path .
+
+      - name: Auto-tests M01 (socle)
+        run: godot --headless --path . --script res://tests/m01_self_test.gd
+
+      - name: Run de fumée de la scène principale
+        run: |
+          godot --headless --path . --quit-after 30 > smoke.log 2>&1 || true
+          cat smoke.log
+          if grep -qE 'SCRIPT ERROR|Parse Error|Failed loading resource' smoke.log; then
+            echo "Erreurs detectees dans le run de fumee."
+            exit 1
+          fi

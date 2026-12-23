@@ -1,0 +1,82 @@
+extends SceneTree
+
+## Auto-test du socle 0.1.0 (mission M01).
+## Lancé en headless : godot --headless --path . --script res://tests/m01_self_test.gd
+## Code de sortie 0 si tous les contrôles passent, 1 sinon.
+
+var failures: Array[String] = []
+
+
+func check(condition: bool, label: String) -> void:
+	if condition:
+		print("PASS: ", label)
+	else:
+		failures.append(label)
+		printerr("FAIL: ", label)
+
+
+func _initialize() -> void:
+	# Partir d'une sauvegarde propre pour un résultat déterministe.
+	var save_path := ProjectSettings.globalize_path("user://save.cfg")
+	if FileAccess.file_exists(save_path):
+		DirAccess.remove_absolute(save_path)
+
+	var packed: PackedScene = load("res://scenes/main.tscn")
+	var game: Node3D = packed.instantiate()
+	root.add_child(game)
+
+	# Valeurs initiales (aucune sauvegarde).
+	check(is_equal_approx(game.treasury, 1000.0), "Trésor initial = 1000")
+	check(game.population == 100, "Population initiale = 100")
+	check(game.farms == 0, "Fermes initiales = 0")
+	check(game.hud != null, "Interface HUD créée")
+
+	# Revenu passif sans ferme : +2/s.
+	game.elapsed = 1.0
+	game._process(0.0)
+	check(is_equal_approx(game.treasury, 1002.0), "Revenu sans ferme = +2/s")
+
+	# Refus si trésor insuffisant : aucun changement.
+	game.treasury = 50.0
+	game.build_farm()
+	check(game.farms == 0, "Construction refusée si trésor < 100")
+	check(is_equal_approx(game.treasury, 50.0), "Trésor inchangé après refus")
+
+	# Construction d'une ferme : coût 100, revenu devient +5/s.
+	game.treasury = 1000.0
+	game.build_farm()
+	check(game.farms == 1, "Ferme construite")
+	check(is_equal_approx(game.treasury, 900.0), "Coût de la ferme = 100")
+	game.elapsed = 1.0
+	game._process(0.0)
+	check(is_equal_approx(game.treasury, 905.0), "Revenu avec 1 ferme = +5/s")
+
+	# Plafond de 4 fermes.
+	game.treasury = 10000.0
+	game.build_farm()
+	game.build_farm()
+	game.build_farm()
+	check(game.farms == 4, "Plafond de 4 fermes atteint")
+	game.build_farm()
+	check(game.farms == 4, "5e ferme refusée")
+	check(is_equal_approx(game.treasury, 9700.0), "Trésor inchangé au plafond")
+
+	# Sauvegarde puis restauration dans une nouvelle instance.
+	game.treasury = 1234.5
+	game.population = 77
+	game.farms = 2
+	game.save_game()
+	var game2: Node3D = packed.instantiate()
+	root.add_child(game2)
+	check(is_equal_approx(game2.treasury, 1234.5), "Trésor restauré après sauvegarde")
+	check(game2.population == 77, "Population restaurée après sauvegarde")
+	check(game2.farms == 2, "Fermes restaurées après sauvegarde")
+	game2.free()
+	game.free()
+
+	if failures.is_empty():
+		print("M01 self-test : OK (%d contrôles)" % 0)
+		quit(0)
+	else:
+		printerr("M01 self-test : %d échec(s) : %s" % [failures.size(), ", ".join(failures)])
+		quit(1)

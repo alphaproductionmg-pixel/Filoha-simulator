@@ -1,0 +1,12 @@
+# Godot
+.godot/
+*.import
+export_presets.cfg
+
+# Exports / binaires
+*.x86_64
+*.zip
+/export/
+
+# Divers
+.DS_Store
