@@ -1,10 +1,15 @@
 extends Node3D
 
+const SAVE_VERSION: int = 1
+const FARM_COST: float = 100.0
+const MAX_FARMS: int = 4
+
 var treasury: float = 1000.0
 var population: int = 100
 var farms: int = 0
 var elapsed: float = 0.0
 var hud: Label
+var feedback: Label
 var world: Node3D
 
 func _ready() -> void:
@@ -76,6 +81,11 @@ func build_ui() -> void:
     hud.position = Vector2(28,78)
     hud.add_theme_font_size_override("font_size", 25)
     layer.add_child(hud)
+    feedback = Label.new()
+    feedback.position = Vector2(28,152)
+    feedback.add_theme_font_size_override("font_size", 22)
+    feedback.add_theme_color_override("font_color", Color("#ffd166"))
+    layer.add_child(feedback)
     var bottom := ColorRect.new()
     bottom.color = Color("#142638")
     bottom.position = Vector2(0,1010)
@@ -121,6 +131,7 @@ func refresh() -> void:
 
 func save_game() -> void:
     var cfg := ConfigFile.new()
+    cfg.set_value("meta","version",SAVE_VERSION)
     cfg.set_value("nation","treasury",treasury)
     cfg.set_value("nation","population",population)
     cfg.set_value("nation","farms",farms)
@@ -129,9 +140,16 @@ func save_game() -> void:
 func load_game() -> void:
     var cfg := ConfigFile.new()
     if cfg.load("user://save.cfg") == OK:
-        treasury = float(cfg.get_value("nation","treasury",1000))
-        population = int(cfg.get_value("nation","population",100))
-        farms = clampi(int(cfg.get_value("nation","farms",0)),0,4)
+        # Bornage défensif : une sauvegarde corrompue ne doit jamais produire
+        # de valeurs négatives ou supérieures aux limites du socle.
+        # Les sauvegardes sans "meta/version" (anciennes) restent lisibles.
+        treasury = maxf(float(cfg.get_value("nation","treasury",1000.0)), 0.0)
+        population = maxi(int(cfg.get_value("nation","population",100)), 0)
+        farms = clampi(int(cfg.get_value("nation","farms",0)), 0, MAX_FARMS)
+
+func _notification(what: int) -> void:
+    if what == Node.NOTIFICATION_WILL_QUIT:
+        save_game()
 
 func draw_farm(index: int) -> void:
     var x := 1.5 + float(index % 2) * 2.0

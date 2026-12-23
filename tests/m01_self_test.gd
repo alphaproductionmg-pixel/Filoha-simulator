@@ -96,7 +96,7 @@ func _run_tests() -> void:
 
 	# Autosave à la fermeture du jeu.
 	game.treasury = 555.0
-	game._notification(NOTIFICATION_WILL_QUIT)
+	game._notification(Node.NOTIFICATION_WILL_QUIT)
 	var game_quit: Node3D = packed.instantiate()
 	root.add_child(game_quit)
 	check(is_equal_approx(game_quit.treasury, 555.0), "Autosave à la sortie (fermeture)")
