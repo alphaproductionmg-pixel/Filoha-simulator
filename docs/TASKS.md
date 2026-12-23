@@ -2,12 +2,12 @@
 Mission active : M01 — audit du socle 0.1.0. Non validée.
 
 ## M01 — Socle
-- [ ] M01.1 Inspecter les fichiers Godot et relever les écarts au CDC.
-- [ ] M01.2 Vérifier scène, caméra et interface.
-- [ ] M01.3 Vérifier revenus, coûts et limite des fermes.
-- [ ] M01.4 Vérifier sauvegarde et restauration.
-- [ ] M01.5 Corriger les défauts et tester les régressions.
-- [ ] M01.6 Documenter les tests réellement exécutés et les limites.
+- [x] M01.1 Inspecter les fichiers Godot et relever les écarts au CDC. (Analyse du 23/12/2026, `docs/ANALYSE_PROJET.md`)
+- [x] M01.2 Vérifier scène, caméra et interface. (Headless uniquement : import + run de fumée OK, run CI `51257481620`. Vérification visuelle/tactile sur appareil : non faite.)
+- [x] M01.3 Vérifier revenus, coûts et limite des fermes. (16 contrôles M01 en CI : OK)
+- [x] M01.4 Vérifier sauvegarde et restauration. (Contrôle aller-retour en CI : OK)
+- [ ] M01.5 Corriger les défauts et tester les régressions. (À faire : feedback de refus, sauvegarde versionnée + autosave à la sortie, bornage au chargement)
+- [ ] M01.6 Documenter les tests réellement exécutés et les limites. (Campagne CI consignée dans TEST_REPORT ; à compléter après M01.5)
 - [ ] M01.7 Mettre à jour version, rapport et état ; demander validation.
 
 ## Préparation gameplay — documentation

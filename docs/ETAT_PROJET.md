@@ -4,7 +4,7 @@ Source : README, cahier des charges et documentation de conception ; état décl
 
 | Module | Version cible | État |
 |---|---|---|
-| Socle Godot | 0.1 | Prototype présent, à auditer et tester |
+| Socle Godot | 0.1 | Démarrage, import et boucle vérifiés en headless via CI (23/12/2026, run 51257481620) ; corrections M01.5 en attente |
 | Carte et caméra | 0.2 | À développer (caméra de base déclarée) |
 | Construction | 0.2 | Partiel : quatre fermes maximum déclarées |
 | Économie | 0.3 | Prototype : revenu passif déclaré ; règles détaillées spécifiées, non implémentées/validées |
