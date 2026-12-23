@@ -6,6 +6,9 @@ var farms: int = 0
 var elapsed: float = 0.0
 var hud: Label
 var world: Node3D
+var build_button: Button
+var status_label: Label
+var paused: bool = false
 
 func _ready() -> void:
     load_game()
@@ -16,6 +19,8 @@ func _ready() -> void:
     refresh()
 
 func _process(delta: float) -> void:
+    if paused:
+        return
     elapsed += delta
     if elapsed >= 1.0:
         var seconds: int = int(elapsed)
@@ -82,6 +87,7 @@ func build_ui() -> void:
     bottom.size = Vector2(720,270)
     layer.add_child(bottom)
     var button := Button.new()
+    build_button = button
     button.text = "Construire une ferme · 100"
     button.position = Vector2(28,1040)
     button.size = Vector2(664,82)
@@ -95,6 +101,19 @@ func build_ui() -> void:
     save.add_theme_font_size_override("font_size", 26)
     save.pressed.connect(save_game)
     layer.add_child(save)
+    status_label = Label.new()
+    status_label.position = Vector2(28, 1220)
+    status_label.add_theme_font_size_override("font_size", 20)
+    layer.add_child(status_label)
+    var pause_button := Button.new()
+    pause_button.text = "Pause"
+    pause_button.position = Vector2(535, 18)
+    pause_button.size = Vector2(155, 48)
+    pause_button.pressed.connect(func():
+        paused = not paused
+        pause_button.text = "Reprendre" if paused else "Pause"
+    )
+    layer.add_child(pause_button)
 
 func build_farm() -> void:
     if treasury < 100 or farms >= 4:
@@ -106,6 +125,8 @@ func build_farm() -> void:
     save_game()
 
 func refresh() -> void:
+    if build_button:
+        build_button.disabled = treasury < 100 or farms >= 4
     if hud:
         hud.text = "Trésor : %d   |   Population : %d\nFermes : %d/4   |   +%d /s" % [int(treasury), population, farms, 2+farms*3]
 
@@ -114,7 +135,9 @@ func save_game() -> void:
     cfg.set_value("nation","treasury",treasury)
     cfg.set_value("nation","population",population)
     cfg.set_value("nation","farms",farms)
-    cfg.save("user://save.cfg")
+    var result := cfg.save("user://save.cfg")
+    if status_label:
+        status_label.text = "Sauvegarde réussie" if result == OK else "Erreur de sauvegarde : %d" % result
 
 func load_game() -> void:
     var cfg := ConfigFile.new()
