@@ -52,11 +52,12 @@ func _run_tests() -> void:
 	game._process(0.0)
 	check(is_equal_approx(game.treasury, 1002.0), "Revenu sans ferme = +2/s")
 
-	# Refus si trésor insuffisant : aucun changement.
+	# Refus si trésor insuffisant : aucun changement + explication affichée.
 	game.treasury = 50.0
 	game.build_farm()
 	check(game.farms == 0, "Construction refusée si trésor < 100")
 	check(is_equal_approx(game.treasury, 50.0), "Trésor inchangé après refus")
+	check(game.feedback != null and game.feedback.text.contains("Trésor insuffisant"), "Refus expliqué : trésor insuffisant")
 
 	# Construction d'une ferme : coût 100, revenu devient +5/s.
 	game.treasury = 1000.0
@@ -76,6 +77,7 @@ func _run_tests() -> void:
 	game.build_farm()
 	check(game.farms == 4, "5e ferme refusée")
 	check(is_equal_approx(game.treasury, 9700.0), "Trésor inchangé au plafond")
+	check(game.feedback != null and game.feedback.text.contains("Maximum de fermes"), "Refus expliqué : maximum de fermes")
 
 	# Sauvegarde puis restauration dans une nouvelle instance.
 	game.treasury = 1234.5
