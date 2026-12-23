@@ -30,6 +30,15 @@ jobs:
       - name: Auto-tests M01 (socle)
         run: godot --headless --path . --script res://tests/m01_self_test.gd
 
+      # Rejoue le test pour convertir toute erreur moteur (SCRIPT ERROR…)
+      # en annotation visible, même si le script ne termine pas.
+      - name: Signaler les erreurs moteur
+        if: always()
+        run: |
+          godot --headless --path . --script res://tests/m01_self_test.gd > engine.log 2>&1 || true
+          grep -E 'SCRIPT ERROR|Parse Error|Invalid call|Invalid set|Invalid get|Nil access' engine.log \
+            | head -20 | while IFS= read -r line; do echo "::error::$line"; done || true
+
       - name: Run de fumée de la scène principale
         run: |
           godot --headless --path . --quit-after 30 > smoke.log 2>&1 || true

@@ -3,25 +3,36 @@ extends SceneTree
 ## Auto-test du socle 0.1.0 (mission M01).
 ## Lancé en headless : godot --headless --path . --script res://tests/m01_self_test.gd
 ## Code de sortie 0 si tous les contrôles passent, 1 sinon.
+## Les échecs sont aussi émis en annotations GitHub Actions (::error::).
 
 var failures: Array[String] = []
+var passes: int = 0
 
 
 func check(condition: bool, label: String) -> void:
 	if condition:
+		passes += 1
 		print("PASS: ", label)
 	else:
 		failures.append(label)
+		print("::error::FAIL: ", label)
 		printerr("FAIL: ", label)
 
 
 func _initialize() -> void:
+	print("::notice::M01 self-test démarré")
+
 	# Partir d'une sauvegarde propre pour un résultat déterministe.
 	var save_path := ProjectSettings.globalize_path("user://save.cfg")
 	if FileAccess.file_exists(save_path):
 		DirAccess.remove_absolute(save_path)
 
 	var packed: PackedScene = load("res://scenes/main.tscn")
+	if packed == null:
+		print("::error::Impossible de charger res://scenes/main.tscn")
+		quit(1)
+		return
+
 	var game: Node3D = packed.instantiate()
 	root.add_child(game)
 
@@ -75,8 +86,8 @@ func _initialize() -> void:
 	game.free()
 
 	if failures.is_empty():
-		print("M01 self-test : OK (%d contrôles)" % 0)
+		print("::notice::M01 self-test : OK (%d contrôles)" % passes)
 		quit(0)
 	else:
-		printerr("M01 self-test : %d échec(s) : %s" % [failures.size(), ", ".join(failures)])
+		print("::error::M01 self-test : %d échec(s) sur %d contrôles : %s" % [failures.size(), passes + failures.size(), str(failures)])
 		quit(1)
