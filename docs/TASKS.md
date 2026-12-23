@@ -6,8 +6,8 @@ Mission active : M01 — audit du socle 0.1.0. Non validée.
 - [x] M01.2 Vérifier scène, caméra et interface. (Headless uniquement : import + run de fumée OK, run CI `51257481620`. Vérification visuelle/tactile sur appareil : non faite.)
 - [x] M01.3 Vérifier revenus, coûts et limite des fermes. (16 contrôles M01 en CI : OK)
 - [x] M01.4 Vérifier sauvegarde et restauration. (Contrôle aller-retour en CI : OK)
-- [ ] M01.5 Corriger les défauts et tester les régressions. (À faire : feedback de refus, sauvegarde versionnée + autosave à la sortie, bornage au chargement)
-- [ ] M01.6 Documenter les tests réellement exécutés et les limites. (Campagne CI consignée dans TEST_REPORT ; à compléter après M01.5)
+- [x] M01.5 Corriger les défauts et tester les régressions. (Feedback de refus, sauvegarde versionnée + autosave à la fermeture, bornage au chargement — 24 contrôles verts, run CI `51258783253`)
+- [x] M01.6 Documenter les tests réellement exécutés et les limites. (Campagnes CI consignées dans TEST_REPORT)
 - [ ] M01.7 Mettre à jour version, rapport et état ; demander validation.
 
 ## Préparation gameplay — documentation

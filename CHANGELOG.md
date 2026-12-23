@@ -16,6 +16,13 @@ Les versions décrivent les changements ; les validations sont suivies séparém
 - Français initial ; autres langues après les étapes finales. Préparation de la localisation dès la conception.
 - Mise à jour des documents de référence et de suivi ; aucun changement de code du jeu.
 
+## M01.5 — Corrections du socle — 23/12/2026
+- Feedback de refus affiché (trésor insuffisant / maximum de fermes) au lieu d'un retour silencieux.
+- Sauvegarde versionnée (`meta/version = 1`) ; autosave à la fermeture via `Window.close_requested`.
+- Chargement défensif : trésor et population bornés à ≥ 0, fermes bornées à 4 ; anciennes sauvegardes sans version toujours lisibles.
+- Constantes centralisées (`SAVE_VERSION`, `FARM_COST`, `MAX_FARMS`).
+- Auto-tests étendus à 24 contrôles, tous verts en CI (run `51258783253`). M01.5 prêt à valider.
+
 ## Validation CI headless — 23/12/2026
 - Ajout de `.github/workflows/validate.yml` : téléchargement de Godot 4.3 sur le runner GitHub,
   import du projet, auto-tests M01 et run de fumée de la scène principale. Aucun Godot requis localement.

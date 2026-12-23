@@ -1,5 +1,20 @@
 # Rapport de tests
 
+## Campagne CI headless M01.5 — 23/12/2026
+
+Mêmes conditions que la campagne précédente (GitHub Actions, Godot 4.3, workflow
+`.github/workflows/validate.yml`). Commit `da579a9`, run `51258783253` — **succès**.
+
+Corrections M01.5 vérifiées par les auto-tests (passés de 16 à 24 contrôles) :
+- Feedback de refus affiché : « Trésor insuffisant » et « Maximum de fermes ».
+- Sauvegarde versionnée (`meta/version = 1`, fichier lisible).
+- Autosave à la fermeture via le signal `Window.close_requested`.
+- Chargement défensif : trésor/population négatifs bornés à 0, fermes > 4 bornées à 4.
+- Run de fumée de la scène principale : OK, sans erreur.
+
+Limites inchangées : headless uniquement (pas d'écran, pas de tactile, pas d'Android),
+et le feedback n'est vérifié qu'au niveau du texte du label, pas visuellement.
+
 ## Campagne CI headless — 23/12/2026
 
 Environnement : GitHub Actions (`ubuntu-latest`), Godot 4.3-stable téléchargé sur le runner,
